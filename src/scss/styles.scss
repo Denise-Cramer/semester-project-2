@@ -90,3 +90,44 @@ h3,
 .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     background-image: URL("data:image/svg+xml,%3Csvg xmlns='http://www..w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23432078' stroke-linecap='round' stroke-width='2' d='M7 7L23 23M23 7L7 23'/%3E%3C/svg%3E");
 }
+
+// =========================================
+// Footer   
+// =========================================
+
+.footer-logo {
+    width: 140px;
+    height: auto;
+}
+
+footer a:hover {
+    text-decoration: underline !important;
+}
+
+footer hr {
+    opacity: 0.5;
+}
+
+.footer-container {
+    padding-inline: 1rem;
+}
+
+@media (min-width:992px) {
+    .footer-container {
+        padding-inline: 3rem;
+    }
+}
+
+// =========================================
+// Page layout
+// =========================================
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
