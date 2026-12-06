@@ -1,0 +1,42 @@
+// =========================================
+// Bajme - Brand colours
+// =========================================
+
+$primary: #6938C0;
+$secondary: #FFE2D5;
+$dark: #432078;
+$light: #F3EEFC;
+$body-bg: #FAF9FC;
+$body-color: $dark;
+
+// =========================================
+// Typography
+// =========================================
+
+$font-family-sans-serif: 'Inter', sans-serif;
+$headings-font-family: "Poppins", sans-serif;
+
+$font-size-base: 1rem;
+$small-font-size: 0.875rem;
+
+$h1-font-size: 2.5rem;
+$h2-font-size: 1.875rem;
+$h3-font-size: 1.5rem;
+
+$headings-font-weight: 600;
+$headings-color: $dark;
+
+// =========================================
+// Bootstrap
+// =========================================
+
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+// =========================================
+// Custom styles
+// =========================================
+
+h3,
+.h3 {
+    font-weight: 500;   
+}
