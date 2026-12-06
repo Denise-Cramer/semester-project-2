@@ -253,3 +253,26 @@ main {
     background-color: $lavender;
     color: $dark;
 }
+
+//=========================================
+// Auction cards
+//=========================================
+
+.auction-card {
+    background-color: $body-bg;
+    border: 1px solid rgba($dark, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.auction-image {
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    object-fit: cover;
+}
+
+.listing-title {
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}

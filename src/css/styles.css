@@ -12046,4 +12046,23 @@ main {
   color: #432078;
 }
 
+.auction-card {
+  background-color: #FAF9FC;
+  border: 1px solid rgba(67, 32, 120, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.auction-image {
+  aspect-ratio: 3/2;
+  width: 100%;
+  object-fit: cover;
+}
+
+.listing-title {
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 /*# sourceMappingURL=styles.css.map */
