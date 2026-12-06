@@ -9,6 +9,7 @@ $light: #F3EEFC;
 $danger: #AB0909;
 $body-bg: #FAF9FC;
 $body-color: $dark;
+$lavender: #B8A0ED;
 
 // =========================================
 // Typography
@@ -223,4 +224,32 @@ main {
 .search-panel {
     border: 1px solid rgba($dark, 0.2);
     border-radius: 8px;
+}
+
+// =========================================
+// Auction status tags
+// =========================================
+
+.status-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 50rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.status-active {
+    background-color: $secondary;
+    color: $dark;
+}
+
+.status-ending-soon {
+    background-color: $primary;
+    color: $body-bg;
+}
+
+.status-closed {
+    background-color: $lavender;
+    color: $dark;
 }

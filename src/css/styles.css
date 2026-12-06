@@ -12017,4 +12017,33 @@ main {
   border-color: #6938C0;
 }
 
+.search-panel {
+  border: 1px solid rgba(67, 32, 120, 0.2);
+  border-radius: 8px;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 50rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-active {
+  background-color: #FFE2D5;
+  color: #432078;
+}
+
+.status-ending-soon {
+  background-color: #6938C0;
+  color: #FAF9FC;
+}
+
+.status-closed {
+  background-color: #B8A0ED;
+  color: #432078;
+}
+
 /*# sourceMappingURL=styles.css.map */
