@@ -6,8 +6,10 @@ $primary: #6938C0;
 $secondary: #FFE2D5;
 $dark: #432078;
 $light: #F3EEFC;
+$danger: #AB0909;
 $body-bg: #FAF9FC;
 $body-color: $dark;
+$lavender: #B8A0ED;
 
 // =========================================
 // Typography
@@ -39,6 +41,52 @@ $headings-color: $dark;
 h3,
 .h3 {
     font-weight: 500;   
+}
+
+// =========================================
+// Buttons
+// =========================================
+
+.btn-primary {
+    --bs-btn-color: #{$body-bg};
+    --bs-btn-bg: #{$primary};
+    --bs-btn-border-color: #{$primary};
+
+    --bs-btn-hover-color: #{$body-bg};
+    --bs-btn-hover-bg: #{$dark};
+    --bs-btn-hover-border-color: #{$dark};
+
+    --bs-btn-active-color: #{$body-bg};
+    --bs-btn-active-bg: #{$dark};
+    --bs-btn-active-border-color: #{$dark};
+}
+
+.btn-secondary {
+    --bs-btn-color: #{$dark};
+    --bs-btn-bg: #{$light};
+    --bs-btn-border-color: #{$dark};
+
+    --bs-btn-hover-color: #{$dark};
+    --bs-btn-hover-bg: #{$secondary};
+    --bs-btn-hover-border-color: #{$dark};
+
+    --bs-btn-active-color: #{$dark};
+    --bs-btn-active-bg: #{$secondary};
+    --bs-btn-active-border-color: #{$dark};
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #{$danger};
+    --bs-btn-bg: #{$body-bg};
+    --bs-btn-border-color: #{$danger};
+
+    --bs-btn-hover-color: #{$secondary};
+    --bs-btn-hover-bg: #{$danger};
+    --bs-btn-hover-border-color: #{$danger};
+
+    --bs-btn-active-color: #{$secondary};
+    --bs-btn-active-bg: #{$danger};
+    --bs-btn-active-border-color: #{$danger};
 }
 
 // =========================================
@@ -130,4 +178,101 @@ body {
 
 main {
     flex: 1;
+}
+
+// =========================================
+// Hero
+// =========================================
+
+.hero-description {
+    max-width: 550px;
+}
+
+@media (max-width: 767.98px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+// =========================================
+//Form controls
+// =========================================
+
+.form-control,
+.form-select {
+    background-color: $body-bg;
+    border: 1px solid $dark;
+    color: $dark;
+    min-height: 44px;
+    border-radius: 6px;
+}
+
+.form-control::placeholder {
+    color: $dark;
+    opacity: 0.7;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: $primary;
+}
+
+// =========================================
+//Search panel
+// =========================================
+
+.search-panel {
+    border: 1px solid rgba($dark, 0.2);
+    border-radius: 8px;
+}
+
+// =========================================
+// Auction status tags
+// =========================================
+
+.status-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 50rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.status-active {
+    background-color: $secondary;
+    color: $dark;
+}
+
+.status-ending-soon {
+    background-color: $primary;
+    color: $body-bg;
+}
+
+.status-closed {
+    background-color: $lavender;
+    color: $dark;
+}
+
+//=========================================
+// Auction cards
+//=========================================
+
+.auction-card {
+    background-color: $body-bg;
+    border: 1px solid rgba($dark, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.auction-image {
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    object-fit: cover;
+}
+
+.listing-title {
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
 }

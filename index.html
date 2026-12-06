@@ -25,18 +25,71 @@
 <body>
     <header></header>
 
-    <main class="container py-5">
-        <h1> Find your next favourite.</h1>
-        <h2>Explore auctions.</h2>
-        <h3>Popular listings</h3>
+    <main>
+        <section class="hero bg-secondary py-5">
+            <div class="container py-md-4">
 
-        <p>
-            Discover unique finds, place your bids and give pre-loved items a new home.
-        </p>
+                <p class="text-primary fw-semibold small text-uppercase mb-2">THE STUDENT MARKETPLACE</p>
 
-        <button type="button" class="btn btn-primary">Explore auctions</button>
+                <h1 class="mb-3">Find it. Love it. Bid it.</h1>
 
-        <button type="button" class="btn btn-secondary">Register</button>
+                <p class="hero-description mb-4">
+                    Discover unique finds, place your bids and give 
+                    pre-loved items a new home.
+                    Exclusive for Noroff students.
+                </p>
+
+                <div class="text-center text-md-start">
+                    <a href="#auctions" class="btn btn-primary px-4">
+                        Explore auctions.
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="auctions" class="container my-4">
+            <div class="search-panel bg-light p-4 border border-dark border-opacity-25 rounded-3">
+
+                <h2 class="mb-4">Explore auctions.</h2>
+
+                <form id="search-form" role="search">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-9">
+                            <label for="search-input" class="visually-hidden">Search auctions...</label>
+                            <input
+                                type="search"
+                                id="search-input"
+                                class="form-control"
+                                placeholder="Search auctions..."
+                            />
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label for="filter-select" class="visually-hidden">Filter auctions</label>
+
+                            <select id="filter-select" class="form-select">
+                                <option value="latest">Latest auctions</option>
+                                <option value="ending-soon">Ending soon</option>
+                                <option value="active">Active auctions</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+        </section>
+
+        <section class="container py-4">
+            <h2 class="mb-4">Latest auctions</h2>
+
+            <div id="auction-listings" class="row g-4">
+                <!--Auction cards will be insterted here-->
+            </div>
+        </section>
+
     </main>
 
     <footer></footer>
