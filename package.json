@@ -1,0 +1,27 @@
+{
+  "name": "semester-project-2",
+  "version": "1.0.0",
+  "description": "This is the Semester Project for FEU-year 2. It's a student auction platform built with Vanilla JavaScript, Bootstrap 5 and Noroff Auction API v2.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Denise-Cramer/semester-project-2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Denise-Cramer/semester-project-2/issues"
+  },
+  "homepage": "https://github.com/Denise-Cramer/semester-project-2#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
