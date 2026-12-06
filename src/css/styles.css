@@ -11882,4 +11882,75 @@ h3,
   font-weight: 500;
 }
 
+.header-logo {
+  width: 110px;
+  height: auto;
+}
+
+.navbar {
+  min-height: 64px;
+}
+
+.navbar .nav-link {
+  color: #432078;
+}
+
+.navbar .nav-link:hover {
+  color: #6938C0;
+}
+
+.navbar-toggler {
+  border: none;
+  color: #432078;
+}
+
+@media (max-width: 767.98px) {
+  .header-logo {
+    width: 100px;
+  }
+  .navbar-collapse {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .navbar-nav .btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+.navbar-toggler[aria-expanded=true] .navbar-toggler-icon {
+  background-image: URL("data:image/svg+xml,%3Csvg xmlns='http://www..w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23432078' stroke-linecap='round' stroke-width='2' d='M7 7L23 23M23 7L7 23'/%3E%3C/svg%3E");
+}
+
+.footer-logo {
+  width: 140px;
+  height: auto;
+}
+
+footer a:hover {
+  text-decoration: underline !important;
+}
+
+footer hr {
+  opacity: 0.5;
+}
+
+.footer-container {
+  padding-inline: 1rem;
+}
+
+@media (min-width: 992px) {
+  .footer-container {
+    padding-inline: 3rem;
+  }
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
 /*# sourceMappingURL=styles.css.map */
