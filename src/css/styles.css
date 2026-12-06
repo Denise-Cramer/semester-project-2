@@ -11989,4 +11989,32 @@ main {
   flex: 1;
 }
 
+.hero-description {
+  max-width: 550px;
+}
+
+@media (max-width: 767.98px) {
+  .hero h1, .hero .h1 {
+    font-size: 2rem;
+  }
+}
+.form-control,
+.form-select {
+  background-color: #FAF9FC;
+  border: 1px solid #432078;
+  color: #432078;
+  min-height: 44px;
+  border-radius: 6px;
+}
+
+.form-control::placeholder {
+  color: #432078;
+  opacity: 0.7;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #6938C0;
+}
+
 /*# sourceMappingURL=styles.css.map */

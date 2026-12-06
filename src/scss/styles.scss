@@ -178,3 +178,49 @@ body {
 main {
     flex: 1;
 }
+
+// =========================================
+// Hero
+// =========================================
+
+.hero-description {
+    max-width: 550px;
+}
+
+@media (max-width: 767.98px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+// =========================================
+//Form controls
+// =========================================
+
+.form-control,
+.form-select {
+    background-color: $body-bg;
+    border: 1px solid $dark;
+    color: $dark;
+    min-height: 44px;
+    border-radius: 6px;
+}
+
+.form-control::placeholder {
+    color: $dark;
+    opacity: 0.7;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: $primary;
+}
+
+// =========================================
+//Search panel
+// =========================================
+
+.search-panel {
+    border: 1px solid rgba($dark, 0.2);
+    border-radius: 8px;
+}
