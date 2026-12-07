@@ -63,3 +63,17 @@ export async function searchListings(query, filter = "latest") {
 
     return listings;
 }
+
+export async function getListing(id) {
+    const response = await fetch(
+        `${API_LISTINGS}/${encodeURIComponent(id)}?_seller=true&_bids=true`
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch auction details");
+    }
+
+    const result = await response.json();
+
+    return result.data;
+}
