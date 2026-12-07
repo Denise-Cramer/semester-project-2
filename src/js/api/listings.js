@@ -1,8 +1,18 @@
 import { API_LISTINGS } from "./constants.js";
 
-export async function getListings() {
+export async function getListings(filter = "latest") {
+    let params = "_bids=true&_active=true&limit=6";
+
+    if (filter === "ending-soon") {
+        params += "&sort=endsAt&sortOrder=asc";
+    } else if (filter === "active") {
+        params = "_bids=true&_active=true&limit=100";
+    } else {
+        params += "&sort=created&sortOrder=desc";
+    }
+
     const response = await fetch(
-        `${API_LISTINGS}?_bids=true&_active=true&sort=created&sortOrder=desc&limit=6`
+        `${API_LISTINGS}?${params}`
     );
 
     if (!response.ok) {
@@ -12,4 +22,44 @@ export async function getListings() {
     const result = await response.json();
 
     return result.data;
+}
+
+export async function searchListings(query, filter = "latest") {
+    let params = `_bids=true&_active=true&q=${encodeURIComponent(query)}`;
+
+    if (filter === "ending-soon") {
+        params += "&sort=endsAt&sortOrder=asc";
+    } else {
+        params += "&sort=created&sortOrder=desc";
+    }
+
+    const response = await fetch(
+        `${API_LISTINGS}/search?${params}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to look for auction listings");
+    }
+
+    const result = await response.json();
+
+    let listings = result.data;
+
+    if (filter === "active" || filter === "ending-soon") {
+        listings = listings.filter(listing =>
+            new Date(listing.endsAt).getTime() > Date.now()
+        );
+    }
+
+    if (filter === "ending-soon") {
+        listings.sort((a, b) =>
+            new Date(a.endsAt) - new Date(b.endsAt)
+        );
+    } else if (filter === "latest") {
+        listings.sort((a, b) =>
+            new Date(b.created) - new Date(a.created)
+        );
+    }
+
+    return listings;
 }
