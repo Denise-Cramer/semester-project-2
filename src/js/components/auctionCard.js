@@ -14,9 +14,7 @@ export function createAuctionCard(listing) {
 
                     <h3 class="listing-title"></h3>
 
-                    <span class="status-tag status-active">
-                    Active
-                    </span>
+                    <span class="status-tag"></span>
 
                 </div>
 
@@ -24,18 +22,18 @@ export function createAuctionCard(listing) {
 
                     <div>
                         <p class="small mb-1">Current bid</p>
-                        <p class="fw-semibold mb-0">250 credits</p>
+                        <p class="current-bid fw-semibold mb-0"></p>
                     </div>
 
                     <div class="text-end">
                         <p class="small mb-1">Auction ends:</p>
-                        <p class="small mb-0">13 december 2026</p>
-                        <p class="small mb-0">23:59</p>
+                        <p class="auction-date small mb-0"></p>
+                        <p class="auction-time small mb-0"></p>
                     </div>
 
                 </div>
 
-                <a class="btn btn-secondary w-100 mt-auto"
+                <a class="btn btn-secondary w-100 mt-auto listing-link"
                     href="./listing.html">
                     View listing
                 </a>
@@ -47,6 +45,66 @@ export function createAuctionCard(listing) {
     `;
 
     column.querySelector(".listing-title").textContent = listing.title;
+    column.querySelector(".listing-link").href =
+        `./listing.html?id=${encodeURIComponent(listing.id)}`;
+
+    const bids = listing.bids || [];
+
+    const highestBid = bids.length > 0
+    ? Math.max(...bids.map(bid => bid.amount))
+    : 0;
+
+    column.querySelector(".current-bid").textContent =
+    `${highestBid} credits`;
+
+    const endDate = new Date(listing.endsAt);
+    const statusTag = column.querySelector(".status-tag");
+    const timeRemaining = endDate.getTime() - Date.now();
+    const oneDay = 24 * 60 * 60 * 1000;
+
+    if (timeRemaining <= 0) {
+        statusTag.textContent = "Closed";
+        statusTag.classList.add("status-closed");
+
+    } else if (timeRemaining <= oneDay) {
+        statusTag.textContent = "Ending soon";
+        statusTag.classList.add("status-ending-soon");
+
+    } else {
+        statusTag.textContent = "Active";
+        statusTag.classList.add("status-active");
+    }
+
+    column.querySelector(".auction-date").textContent =
+        endDate.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+    column.querySelector(".auction-time").textContent =
+        endDate.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+
+    const imageContainer = column.querySelector(".auction-image");
+    const media = listing.media?.[0];
+
+    if (media?.url) {
+        const image = document.createElement("img");
+
+        image.src = media.url;
+        image.alt = media.alt || listing.title;
+        image.loading = "lazy";
+
+        image.addEventListener("error", () => {
+            image.remove();
+        });
+
+        imageContainer.append(image);
+    }
 
     return column;
 }
