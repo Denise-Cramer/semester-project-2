@@ -8,8 +8,6 @@ renderFooter();
 const params = new URLSearchParams(window.location.search);
 const listingId = params.get("id");
 
-console.log("listing iD:", listingId);
-
 async function displayListing() {
     try {
         if (!listingId) {
@@ -27,21 +25,145 @@ async function displayListing() {
         document.querySelector("#listing-seller").textContent =
             listing.seller?.name || "Unknown seller";
 
+        // Calculate and display the highest bid
+
+        const bids = listing.bids || [];
+
+        const highestBid = bids.length > 0
+            ? Math.max(...bids.map(bid => bid.amount))
+            : 0;
+
+        document.querySelector("#listing-bid").textContent =
+            `${highestBid} credits`;
+
+        // Display auction deadline
+
+        const endDate = new Date(listing.endsAt);
+
+        const formattedDate = endDate.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        const formattedTime = endDate.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+
+        document.querySelector("#listing-deadline").textContent =
+            `${formattedDate}, ${formattedTime}`;
+
+        // Display auction status
+
+        const statusTag = document.querySelector("#listing-status");
+        const timeRemaining = endDate.getTime() - Date.now();
+        const oneDay = 24 * 60 * 60 * 1000;
+
+        if (timeRemaining <= 0) {
+            statusTag.textContent = "Closed";
+            statusTag.classList.add("status-closed");
+
+        } else if (timeRemaining <= oneDay) {
+            statusTag.textContent = "Ending soon";
+            statusTag.classList.add("status-ending-soon");
+
+        } else {
+            statusTag.textContent = "Active";
+            statusTag.classList.add("status-active");
+        }
+
+        // Display bid history
+        
+        const bidHistory = document.querySelector("#bid-history");
+
+        bidHistory.innerHTML = "";
+
+        if (bids.length === 0) {
+            bidHistory.textContent = "No bids yet.";
+        } else {
+            const sortedBids = [...bids].sort((a, b) => b.amount - a.amount);
+
+            sortedBids.forEach(bid => {
+                const row = document.createElement("div");
+                row.className = "d-flex justify-content-between py-2";
+
+                const bidder = document.createElement("span");
+                bidder.textContent = bid.bidder?.name || "Unknown bidder";
+
+                const amount = document.createElement("span");
+                amount.textContent = `${bid.amount} credits`;
+
+                row.append(bidder, amount);
+                bidHistory.append(row);
+            });
+        }
+
+        //Display listing image gallery
+
         const listingImage = document.querySelector("#listing-image");
-        const media = listing.media?.[0];
+        const thumbnails = document.querySelector("#listing-thumbnails");
 
-        if (media?.url) {
-            listingImage.src = media.url;
-            listingImage.alt = media.alt || listing.title;
+
+        const media = (listing.media || []).filter(image => image.url);
+
+        function showImage(image) {
+            listingImage.src = image.url;
+            listingImage.alt = image.alt || listing.title;
             listingImage.hidden = false;
+        }
 
-            listingImage.addEventListener("error", () => {
-                listingImage.hidden = true;
+        listingImage.addEventListener("error", () => {
+            listingImage.hidden = true;
+        });
+
+        if (media.length > 0) {
+            showImage(media[0]);
+        }
+        
+        if (media.length > 1) {
+            media.forEach((image, index) => {
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "btn p-0 border rounded overflow-hidden";
+                button.setAttribute("aria-label", `View image ${index + 1}`);
+
+                const thumbnail = document.createElement("img");
+
+                thumbnail.src = image.url;
+                thumbnail.alt = image.alt || listing.title;
+                thumbnail.width = 80;
+                thumbnail.height = 60;
+                thumbnail.className = "object-fit-cover";
+
+                button.addEventListener("click", () => {
+                    showImage(image);
+                });
+
+                thumbnail.addEventListener("error", () => {
+                    button.remove();
+                });
+
+                button.append(thumbnail);
+                thumbnails.append(button);
+
             });
         }
 
     } catch (error) {
         console.error(error);
+
+        document.querySelector("main").innerHTML = `
+            <div class="container py-5 text-center">
+                <h1 class="h2">Unable to load auction</h1>
+                <p>Please try again later.</p>
+                <a href=".index.html" class="btn btn-primary">
+                    Back to listings
+                </a>
+            </div>
+            ;`
     }
 }
 
