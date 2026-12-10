@@ -12072,4 +12072,11 @@ main {
   overflow-wrap: anywhere;
 }
 
+.auth-card {
+  max-width: 500px;
+}
+.auth-card .form-label {
+  font-weight: 600;
+}
+
 /*# sourceMappingURL=styles.css.map */
