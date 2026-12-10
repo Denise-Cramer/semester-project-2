@@ -1,7 +1,54 @@
+import { getProfile } from "../api/profiles.js";
+
 export function renderHeader() {
     const header = document.querySelector("header");
 
     if (!header) return;
+
+    const accessToken = localStorage.getItem("accessToken");
+    const username = localStorage.getItem("username");
+
+    const isLoggedIn = Boolean(accessToken && username);
+
+    const authNavigation = isLoggedIn
+        ?`
+            <li class="nav-item">
+                <span class="status-tag status-active" id="user-credits">
+                    Loading credits...
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="./profile.html">
+                    My profile
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="btn btn-primary px-4" href="./create-listing.html">
+                    Create listing
+                </a>
+            </li>
+
+                <li class="nav-item">
+                    <button class="btn btn-outline-primary" id="logout-button">
+                        Log out
+                    </button>
+                </li>
+            `
+            : `
+                <li class="nav-item">
+                    <a class="nav-link" href="./login.html">
+                        Login
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="btn btn-primary px-4" href="./register.html">
+                        Register
+                    </a>
+                </li>
+            `;
 
     header.innerHTML = `
         <nav class="navbar navbar-expand-md bg-body border-bottom">
@@ -36,17 +83,7 @@ export function renderHeader() {
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="./login.html">
-                                Login
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="btn btn-primary px-4" href="./register.html">
-                                Register
-                            </a>
-                        </li>
+                        ${authNavigation}
 
                     </ul>
                 </div>
@@ -54,4 +91,25 @@ export function renderHeader() {
             </div>
         </nav>
     `;
+
+    if (isLoggedIn) {
+        const logoutButton = document.querySelector("#logout-button");
+        const creditsElement = document.querySelector("#user-credits");
+
+        getProfile(username)
+            .then(profile => {
+                creditsElement.textContent = `${profile.credits} credits`;
+            })
+            .catch(error => {
+                console.error(error);
+                creditsElement.textContent = "Credits unavailable";
+            });
+
+        logoutButton.addEventListener("click", () => {
+            localStorage.removeItem("accessToken");
+            localStorage.removeItem("username");
+
+            window.location.href = "./index.html";
+        });
+    }
 }

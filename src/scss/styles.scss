@@ -283,3 +283,13 @@ main {
     font-weight: 600;
     overflow-wrap: anywhere;
 }
+
+// Authentication forms
+
+.auth-card {
+    max-width: 500px;
+
+    .form-label {
+        font-weight: 600;
+    }
+}
