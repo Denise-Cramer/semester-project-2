@@ -43,6 +43,9 @@ registerForm.addEventListener("submit", async (event) => {
             "Account created successfully! You can now log in.";
 
         registerForm.reset();
+        setTimeout(() => {
+            window.location.href = "./login.html";
+        }, 2000);
 
     } catch(error) {
 
