@@ -1,6 +1,6 @@
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
-import { loginUser } from "./api/auth.js";
+import { loginUser, createApiKey } from "./api/auth.js";
 
 renderHeader();
 renderFooter();
@@ -28,6 +28,11 @@ loginForm.addEventListener("submit", async (event) => {
     try {
         const user = await loginUser(userData);
 
+        if (!localStorage.getItem("apiKey")) {
+            const apiKey = await createApiKey(user.accessToken);
+            localStorage.setItem("apiKey", apiKey);
+        }
+
         localStorage.setItem("accessToken", user.accessToken);
         localStorage.setItem("username", user.name);
 
@@ -35,6 +40,8 @@ loginForm.addEventListener("submit", async (event) => {
         loginMessage.textContent = "Successfully logged in!";
 
         loginForm.reset();
+        window.location.href = "./index.html";
+
     } catch (error) {
         loginMessage.className = "alert alert-danger";
         loginMessage.textContent = error.message;

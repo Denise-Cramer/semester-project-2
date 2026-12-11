@@ -47,3 +47,26 @@ export function getAuthHeaders() {
         "X-Noroff-API-Key": localStorage.getItem("apiKey"),
     };
 }
+
+export async function createApiKey(accessToken) {
+    const response = await fetch(`${API_BASE}/auth/create-api-key`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+            name: "Bajme",
+        }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to create API key"
+        );
+    }
+
+    return result.data.key;
+}
