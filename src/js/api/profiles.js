@@ -20,3 +20,41 @@ export async function getProfile(username) {
     return result.data;
 
 }
+
+export async function getProfileListings(username) {
+    const response = await fetch(
+        `${API_AUCTION}/profiles/${encodeURIComponent(username)}/listings?_bids=true`,
+        {
+            headers: getAuthHeaders(),
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to fetch profile listings"
+        );
+    }
+
+    return result.data;
+}
+
+export async function getProfileBids(username) {
+    const response = await fetch(
+        `${API_AUCTION}/profiles/${encodeURIComponent(username)}/bids?_listings=true`,
+        {
+            headers: getAuthHeaders(),
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to fetch profile bids"
+        );
+    }
+
+    return result.data;
+}

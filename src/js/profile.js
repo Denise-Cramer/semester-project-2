@@ -1,6 +1,12 @@
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
-import { getProfile } from "./api/profiles.js";
+import { 
+    getProfile,
+    getProfileListings,
+    getProfileBids,
+} from "./api/profiles.js";
+import { createAuctionCard } from "./components/auctionCard.js";
+import { getListing } from "./api/listings.js";
 
 renderHeader();
 renderFooter();
@@ -48,4 +54,65 @@ async function displayProfile() {
     }
 }
 
+async function displayMyListings() {
+    const container = document.querySelector("#my-listings");
+
+    try {
+        const listings = await getProfileListings(username);
+
+        container.innerHTML = "";
+
+        if (listings.length === 0) {
+            container.innerHTML = "<p>You have not created any listings yet.</p>";
+            return;
+        }
+
+        listings.forEach((listing) => {
+            container.append(createAuctionCard(listing));
+        });
+    } catch (error) {
+        console.error(error);
+        container.textContent = "Unable to load your listings.";
+    }
+}
+
+async function displayMyBids() {
+    const container = document.querySelector("#my-bids");
+
+    try {
+        const bids = await getProfileBids(username);
+
+        container.innerHTML = "";
+
+        if (bids.length === 0) {
+            container.innerHTML = "<p>You have not placed any bids yet.</p>";
+            return;
+        }
+
+        const listingIds = [
+            ...new Set(
+                bids
+                    .filter((bid) => bid.listing?.id)
+                    .map((bid) => bid.listing.id)
+            ),
+        ];
+
+        const listings = await Promise.all(
+            listingIds.map((id) => getListing(id))
+        );
+
+        llistings.forEach((listing) => {
+            container.append(createAuctionCard(listing));
+        });
+    } catch (error) {
+        console.error(error);
+        container.textContent = "Unable to load your bids.";
+    }
+}
+
 displayProfile();
+
+if (accessToken && username) {
+    displayMyListings();
+    displayMyBids();
+}
