@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create an auction listing and give your pre-loved items a new home." />
+    <title> Create listing. | Bajme.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./src/css/styles.css" />
+</head>
+
+<body>
+    <header></header>
+
+    <main>
+        <section class="bg-secondary py-4">
+            <div class="container">
+                <h1>Create listing.</h1>
+                <p class="mb-0">Give your pre-loved items a new home.</p>
+            </div>
+        </section>
+
+        <section class="container py-4 py-md-5">
+            <div class="auth-card edit-profile-card bg-light border rounded-3 p-4 mx-auto">
+                <h2 class="h4 text-center mb-4">CREATE LISTING</h2>
+
+                <form id="create-listing-form">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Listing title</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="title"
+                            name="title"
+                            placeholder="Enter listing title."
+                            required
+                        />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea
+                            class="form-control"
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe your item."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="deadline" class="form-label">Auction deadline</label>
+                        <input
+                            type="datetime-local"
+                            class="form-control"
+                            id="deadline"
+                            name="deadline"
+                            required
+                        />
+                    </div>
+
+                    <div id="image-fields">
+                        <div class="mb-3">
+                            <label for="image-1" class="form-label">Image URL</label>
+                            <input
+                                type="url"
+                                class="form-control listing-image-url"
+                                id="image-1"
+                                name="image"
+                                placeholder="https://example.com/image.jpg"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <button 
+                        type="button"
+                        class="btn btn-outline-primary w-100 mb-4"
+                        id="add-image-button"
+                    >
+                    + Add another image.
+                    </button>
+
+                    <div
+                    id="create-listing-message"
+                    role="status"
+                    aria-live="polite"
+                    ></div>
+
+                    <div class="d-grid d-md-flex justify-content-md-around gap-3">
+                        <button 
+                            type="submit" 
+                            class="btn btn-primary px-4"
+                            id="create-listing-button"
+                        >
+                            Create listing.
+                        </button>
+
+                        <a href="./profile.html" class="btn btn-outline-primary px-4">
+                            Cancel.
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./src/js/createListing.js"></script>
+</body>
+</html>
