@@ -1,4 +1,5 @@
 import { API_LISTINGS } from "./constants.js";
+import { getAuthHeaders } from "./auth.js";
 
 export async function getListings(filter = "latest") {
     let params = "_bids=true&_active=true&limit=6";
@@ -74,6 +75,24 @@ export async function getListing(id) {
     }
 
     const result = await response.json();
+
+    return result.data;
+}
+
+export async function createListing(listingData) {
+    const response = await fetch(API_LISTINGS, {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify(listingData),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to create listing"
+        );
+    }
 
     return result.data;
 }
