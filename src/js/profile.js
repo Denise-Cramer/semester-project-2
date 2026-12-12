@@ -35,6 +35,14 @@ async function displayProfile() {
         const avatar = document.querySelector("#profile-avatar");
         const banner = document.querySelector("#profile-banner");
 
+        avatar.addEventListener("error", () => {
+            avatar.hidden = true;
+        });
+
+        banner.addEventListener("error", () => {
+            banner.hidden = true;
+        });
+
         if (profile.avatar?.url) {
             avatar.src = profile.avatar.url;
             avatar.alt = profile.avatar.alt || "Profile avatar";
@@ -101,7 +109,7 @@ async function displayMyBids() {
             listingIds.map((id) => getListing(id))
         );
 
-        llistings.forEach((listing) => {
+        listings.forEach((listing) => {
             container.append(createAuctionCard(listing));
         });
     } catch (error) {

@@ -58,3 +58,24 @@ export async function getProfileBids(username) {
 
     return result.data;
 }
+
+export async function updateProfile(username, profileData) {
+    const response = await fetch(
+        `${API_AUCTION}/profiles/${encodeURIComponent(username)}`,
+        {
+            method: "PUT",
+            headers: getAuthHeaders(),
+            body: JSON.stringify(profileData),
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to update profile"
+        );
+    }
+
+    return result.data;
+}

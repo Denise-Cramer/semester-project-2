@@ -328,3 +328,15 @@ main {
         height: 80px;
     }
 }
+
+//=========================================
+// Edit profile
+//=========================================
+
+.edit-profile-card {
+    max-width: 700px;
+
+    textarea {
+        resize: vertical;
+    }
+}
