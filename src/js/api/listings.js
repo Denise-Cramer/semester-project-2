@@ -135,3 +135,24 @@ export async function deleteListing(id) {
         );
     }
 }
+
+export async function placeBid(id, amount) {
+    const response = await fetch(
+        `${API_LISTINGS}/${encodeURIComponent(id)}/bids`,
+        {
+            method: "POST",
+            headers: getAuthHeaders(),
+            body: JSON.stringify({ amount: amount }),
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to place bid"
+        );
+    }
+
+    return result.data;
+}
