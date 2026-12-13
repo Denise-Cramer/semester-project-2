@@ -96,3 +96,42 @@ export async function createListing(listingData) {
 
     return result.data;
 }
+
+export async function updateListing(id, listingData) {
+    const response = await fetch(
+        `${API_LISTINGS}/${encodeURIComponent(id)}`,
+        {
+            method: "PUT",
+            headers: getAuthHeaders(),
+            body: JSON.stringify(listingData),
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to update listing"
+        );
+    }
+
+    return result.data;
+}
+
+export async function deleteListing(id) {
+    const response = await fetch(
+        `${API_LISTINGS}/${encodeURIComponent(id)}`,
+        {
+            method: "DELETE",
+            headers: getAuthHeaders(),
+        }
+    );
+
+    if (!response.ok) {
+        const result = await response.json();
+
+        throw new Error(
+            result.errors?.[0]?.message || "Failed to delete listing"
+        );
+    }
+}
