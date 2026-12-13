@@ -1,6 +1,6 @@
 import { renderHeader } from "./components/header.js";
 import { renderFooter } from "./components/footer.js";
-import { getListing } from "./api/listings.js";
+import { getListing, placeBid } from "./api/listings.js";
 
 renderHeader();
 renderFooter();
@@ -108,10 +108,69 @@ async function displayListing() {
 
         } else {
             listingActions.innerHTML = `
-                <button type="button" class="btn btn-primary w-100" disabled>
-                    Place bid.
-                </button>
+                <form id="bid-form">
+                    <div class="mb-3">
+                        <label for="bid-amount" class="form-label">
+                            Your bid (credits)
+                        </label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="bid-amount"
+                            name="amount"
+                            min="${highestBid + 1}"
+                            step="1"
+                            placeholder="Enter your bid."
+                            required
+                        />
+                    </div>
+
+                    <div id="bid-message" role="status" aria-live="polite"></div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Place bid.
+                    </button>
+                </form>
             `;
+
+            const bidForm = document.querySelector("#bid-form");
+            const bidMessage = document.querySelector("#bid-message");
+            const bidButton = bidForm.querySelector('button[type="submit"]');
+
+            bidForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const amount = Number(
+                    document.querySelector("#bid-amount").value
+                );
+
+                if (!Number.isInteger(amount) || amount <= highestBid) {
+                    bidMessage.className = "alert alert-danger";
+                    bidMessage.textContent = "Your bid must be higher than the current bid.";
+                    return;
+                }
+
+                bidMessage.textContent = "";
+                bidMessage.className = "";
+
+                bidButton.disabled = true;
+                bidButton.textContent = "Placing bid...";
+
+                try {
+                    await placeBid(listingId, amount);
+
+                    window.location.reload();
+                } catch (error) {
+                    console.error(error);
+                    bidMessage.className = "alert alert-danger";
+                    bidMessage.textContent = error.message;
+
+                } finally {
+                    bidButton.disabled = false;
+                    bidButton.textContent = "Place bid.";
+                }
+            });
         }
 
         // Display bid history
