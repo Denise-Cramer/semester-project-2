@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Edit and manage your auction listing." />
+    <title> Edit listing. | Bajme.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./src/css/styles.css" />
+</head>
+
+<body>
+    <header></header>
+
+    <main>
+        <section class="bg-secondary py-4">
+            <div class="container">
+                <h1>Edit listing.</h1>
+                <p class="mb-0">Manage your auction listing.</p>
+            </div>
+        </section>
+
+        <section class="container py-4 py-md-5">
+            <div class="auth-card edit-profile-card bg-light border rounded-3 p-4 mx-auto">
+                <h2 class="h4 text-center mb-4">EDIT LISTING</h2>
+
+                <form id="edit-listing-form">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Listing title</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="title"
+                            name="title"
+                            placeholder="Enter listing title."
+                            required
+                        />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea
+                            class="form-control"
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Describe your item."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="deadline" class="form-label">Auction deadline</label>
+                        <input
+                            type="datetime-local"
+                            class="form-control"
+                            id="deadline"
+                            name="deadline"
+                            disabled
+                        />
+                    </div>
+
+                    <div id="image-fields">
+                        <div class="mb-3">
+                            <label for="image-1" class="form-label">Image URL</label>
+                            <input
+                                type="url"
+                                class="form-control listing-image-url"
+                                id="image-1"
+                                name="image"
+                                placeholder="https://example.com/image.jpg"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <button 
+                        type="button"
+                        class="btn btn-outline-primary w-100 mb-4"
+                        id="add-image-button"
+                    >
+                    + Add another image.
+                    </button>
+
+                    <div
+                    id="edit-listing-message"
+                    role="status"
+                    aria-live="polite"
+                    ></div>
+
+                    <div class="d-grid d-md-flex justify-content-md-around gap-3">
+                        <button 
+                            type="submit" 
+                            class="btn btn-primary px-4"
+                            id="edit-listing-button"
+                            disabled
+                        >
+                            Save changes.
+                        </button>
+
+                        <a href="./profile.html" class="btn btn-outline-primary px-4">
+                            Cancel.
+                        </a>
+
+                        <button 
+                            type="button"
+                            class="btn btn-outline-danger px-4"
+                            id="delete-listing-button"
+                            disabled
+                        >
+                            Delete listing.
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./src/js/editListing.js"></script>
+</body>
+</html>

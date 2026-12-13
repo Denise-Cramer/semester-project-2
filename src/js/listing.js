@@ -7,6 +7,8 @@ renderFooter();
 
 const params = new URLSearchParams(window.location.search);
 const listingId = params.get("id");
+const username = localStorage.getItem("username");
+const accessToken = localStorage.getItem("accessToken");
 
 async function displayListing() {
     try {
@@ -72,6 +74,44 @@ async function displayListing() {
         } else {
             statusTag.textContent = "Active";
             statusTag.classList.add("status-active");
+        }
+
+        // Display listing actions
+
+        const listingActions = document.querySelector("#listing-actions");
+
+        const isLoggedIn = Boolean(accessToken && username);
+        const isOwner = isLoggedIn && listing.seller?.name === username;
+        const isClosed = timeRemaining <= 0;
+
+        if (isOwner) {
+            listingActions.innerHTML = `
+                <a href="./edit-listing.html?id=${encodeURIComponent(listingId)}"
+                    class="btn btn-primary w-100">
+                    Edit listing.
+                </a>
+            `;
+
+        } else if (isClosed) {
+            listingActions.innerHTML = `
+                <p class="text-center mb-0">
+                    This auction has ended.
+                </p>
+            `;
+
+        } else if (!isLoggedIn) {
+            listingActions.innerHTML = `
+                <a href="./login.html" class="btn btn-primary w-100">
+                    Log in to place a bid.
+                </a>
+            `;
+
+        } else {
+            listingActions.innerHTML = `
+                <button type="button" class="btn btn-primary w-100" disabled>
+                    Place bid.
+                </button>
+            `;
         }
 
         // Display bid history
@@ -159,11 +199,11 @@ async function displayListing() {
             <div class="container py-5 text-center">
                 <h1 class="h2">Unable to load auction</h1>
                 <p>Please try again later.</p>
-                <a href=".index.html" class="btn btn-primary">
+                <a href="./index.html" class="btn btn-primary">
                     Back to listings
                 </a>
             </div>
-            ;`
+        `;
     }
 }
 
